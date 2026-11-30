@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <link rel="icon" type="image/x-icon" href="img/goffy.png">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>
+  <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1/jquery-ui.min.js"></script>
+<title> Glory For Goblins work </title>  <!-- leave the title tags and replace the insert title here txt with your actual title-->
+
+
+</head>
+<body>
+  <div id="iAmALazyMan"></div>
+    
+<canvas id="rain"></canvas>
+<link href="https://fonts.googleapis.com/css?family=Gayathri&display=swap" rel="stylesheet">
+
+
+<div id = "contentGFG">
+  <h3>Glory For Goblins</h3>
+  <br>
+  <p>Glory For Goblins is a real-time strategy game where you, the King Goblin, leads your army of goblins to burn down the human's homes to drive them out of your lands. <br>I am the lead level designer for GFG. Not only are two levels completely designed by me, with many level concepts being in the works, but I also cleaned up every single level to make them more vibrant and consistent with each other.<br>I've also done a good bit of programming work; designing a breakable bridge that can have a variable length set by the developer, a zone that zooms the game's camera out when the player is in it, a heavy modification to the game's spawn system so that players would spawn at levels after exiting them, and making a moving water texture that designers can easily create instances of and modify to create variants, along with the modification of some pre-existing assets. <br> <br>Hover over the images to see a description of them!</p>
+  
+  <div id="image-zone">
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGImg1.png" class="target-img">
+  <div class="small-tooltip">
+      <p>A level that I heavily redesigned, adding in proper paths for enemies, ground texturing to lead players to their goals, foliage to make the level more lively, and in general modified assets to make the level more in line with Glory For Goblins' design ideology.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGImg2.png" class="target-img">
+  <div class="small-tooltip">
+      <p>One of the two levels made entirely by me. Uses ground paths to lead the player through one of two possible routes through the level.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGImg3.png" class="target-img">
+  <div class="small-tooltip">
+      <p>Demonstration of both water and some asset modifications. This water asset rises and falls slightly over time (due to its material), and the lilypads also do so. The lilypads also have a special material assigned to it that lets them produce ripples in the water.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGImg4.png" class="target-img">
+  <div class="small-tooltip">
+      <p>Code for the water material. It uses various parameters and depth fades in order to produce a material that, along with the game's natural world curving, rises up and down, gets darker the deeper it is, and optionally can have foam. It is designed such that all important elements can be edited in instances, reducing memory usage.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGImg5.png" class="target-img">
+  <div class="small-tooltip">
+      <p>Example of the zone that zooms out the camera. Outside of this zone, the game's camera is closer to the player, and less of the background is visible. In this zone, the camera zooms out, giving the player a view of the scenery.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGImg6.png" class="target-img">
+  <div class="small-tooltip">
+      <p>An early version of the breakable bridges. These bridges utilize three triggers; one at one end, one at the other, and one covering the whole bridge. It works by checking if the player passes through both 'end' triggers without exiting the 'whole bridge' trigger.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGWorldMap.png" class="target-img">
+  <div class="small-tooltip">
+      <p>An early version of the World Map. Features 5 distict areas, and ways to get through to each area.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGWorldMapForest.png" class="target-img">
+  <div class="small-tooltip">
+      <p>The first area of the world map, fully designed. Features a World Selector that opens up the Overworld for the Forest levels, and heavy designing to make it feel truly alive.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGOverworldForest.png" class="target-img">
+  <div class="small-tooltip">
+      <p>A somewhat earlier redesigned Overworld for the Forest levels. Features all levels, a river for visual flair (and for being a good place to block progress) and a lot of foliage.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGProgressionBlockade.png" class="target-img">
+  <div class="small-tooltip">
+      <p>The current Overworld for the Forest. Features Barricades that block progress until the player has beaten a certain amount of levels in a specific set of levels, adding a system of progress into the game.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGFlowers.png" class="target-img">
+  <div class="small-tooltip">
+      <p>A showcase of some of the redesigned foliage. Flowers of various colors (designed in such a way to minimize memory usage) can be easily scattered about to make any level more colorful and lively.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGSpawnCode.png" class="target-img">
+  <div class="small-tooltip">
+      <p>Code for the revamped spawn position. When entering a level (or world map), a 'Name' is set to a specific string, and then once the player exits the level (or enters the world map), it uses this string to determine which spawn point it should spawn you at. If there are no spawn points assigned to this string, it spawns you at the first spawn point that has no assigned string, and if there are none of those, it spawns you at the first available spawn point, allowing for variable spawn points and also preventing any edge cases that'd prevent spawning from occuring.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGSign.png" class="target-img">
+  <div class="small-tooltip">
+      <p>Custom sign model I made for GFG. Modelled in Tinkercad.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGKnightSnippet.png" class="target-img">
+  <div class="small-tooltip">
+      <p>A snippet of the code I made for revamping the game's Enemy AI, showcasing the start of its AI loop, and how it resets this loop via a custom event that triggers the Do Once reset.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGWorldMapEarl.png" class="target-img">
+  <div class="small-tooltip">
+      <p>A version of the world map with no foliage. Shows the addition of a river, which was added to tie in the world map to the overworld for the forest levels.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGZoom.png" class="target-img">
+  <div class="small-tooltip">
+      <p>Another level made entirely by me. The level itself takes place on a small mountain, and at its peak, a zoom-out zone is there, giving the player a great view of the environment. It is designed around duality, showcasing nature VS humanity.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFG1-4.png" class="target-img">
+  <div class="small-tooltip">
+      <p>A level that I heavily modified. Features heavy amounts of foliage in the darker green areas, a lighter amount of foliage in the lighter green areas, and 'dead' and rocky assets in the brown areas.</p>
+      </div></div>
+  <div class="image-wrap">
+  <img src = "img/GFG/GFGBridge.png" class="target-img">
+  <div class="small-tooltip">
+      <p>Current version of the breakable bridge. This bridge has a fully variable length, with the amount of segments being fully editable, and the length and position of its triggers are modified by the amount of segments present.</p>
+      </div></div>
+  </div>
+
+</div>
+
+<div id="imgsrc"><p>Source: Wikimedia Commons [https://commons.wikimedia.org/wiki/File:Raining_street.jpg]</p></div>
+
+<script> 
+
+      var c = document.getElementById("rain");
+
+c.width = window.innerWidth;
+c.height = window.innerHeight;
+
+var ctx = c.getContext("2d");
+
+let rainDrops = [];
+let elements = document.getElementsByClassName("raindrop");
+let length = 30;
+let speed = 15;
+
+let angle = 90 * Math.PI / 180;
+let angleSin = Math.sin(angle);
+let angleCos = Math.cos(angle);
+
+let spawnInterval = setInterval(newDrop, 50);
+
+window.addEventListener("resize", onResize);
+
+document.addEventListener("visibilitychange", function() {
+  if (document.hidden) {
+    clearInterval(spawnInterval);
+  } else {
+    spawnInterval = setInterval(newDrop, 50);
+  }
+});
+
+function RainDrop(x, y, angle) {
+  this.x = x;
+  this.y = y;
+  rainDrops.push(this);
+}
+
+function newDrop() {
+  for (let x = 0; x < 50; x++) {
+    new RainDrop(Math.random() * c.width, -40 - 100 * Math.random(), angle);
+  }
+}
+
+update();
+
+function update() {
+  for (let x = 0; x < rainDrops.length; x++) {
+    let drop = rainDrops[x];
+    drop.x += speed * angleCos;
+    drop.y += speed * angleSin;
+
+    drop.endX = drop.x + length * angleCos;
+    drop.endY = drop.y + length * angleSin;
+
+    if (drop.y > c.height) {
+      rainDrops.splice(x, 1);
+      x--;
+    }
+  }
+
+  //checkCollisions();
+  draw();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  ctx.lineWidth = 1;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#0984e3";
+
+  let gradient = ctx.createLinearGradient(0, 0, 0, c.height);
+
+  gradient.addColorStop(0, "#00a8ff");
+  gradient.addColorStop(0.6, "#00a8ff");
+  gradient.addColorStop(1, "white");
+
+  ctx.strokeStyle = gradient;
+
+  ctx.beginPath();
+  for (let i = 0; i < rainDrops.length; i++) {
+    ctx.moveTo(Math.floor(rainDrops[i].x), Math.floor(rainDrops[i].y));
+    ctx.lineTo(Math.floor(rainDrops[i].endX), Math.floor(rainDrops[i].endY));
+  }
+  ctx.stroke();
+
+  clearRegions();
+  window.requestAnimationFrame(update);
+}
+
+function onResize() {
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+}
+
+function clearRegions() {
+  ctx.globalCompositeOperation = "destination-out";
+
+  for (let i = 0; i < elements.length; i++) {
+    let boundingBox = elements[i].getBoundingClientRect();
+    let yDistanceBottom = c.height - boundingBox.bottom;
+    let yDistanceTop = c.height - boundingBox.top;
+
+    let bottomLeftX =
+      boundingBox.left + yDistanceBottom * Math.tan(Math.PI / 2 - angle);
+    let bottomRightX =
+      boundingBox.right + yDistanceBottom * Math.tan(Math.PI / 2 - angle);
+
+    let bottomLeftX2 =
+      boundingBox.left + yDistanceTop * Math.tan(Math.PI / 2 - angle);
+    let bottomRightX2 =
+      boundingBox.right + yDistanceTop * Math.tan(Math.PI / 2 - angle);
+
+    //From bottom of element to edge of page
+    ctx.beginPath();
+    ctx.moveTo(boundingBox.left, boundingBox.bottom);
+    ctx.lineTo(bottomLeftX, c.height);
+    ctx.lineTo(bottomRightX, c.height);
+    ctx.lineTo(boundingBox.right, boundingBox.bottom);
+    ctx.closePath();
+    ctx.fill();
+
+    //From top of element to edge of page
+    ctx.beginPath();
+    ctx.moveTo(boundingBox.left, boundingBox.top);
+    ctx.lineTo(bottomLeftX2, c.height);
+    ctx.lineTo(bottomRightX2, c.height);
+    ctx.lineTo(boundingBox.right, boundingBox.top);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  ctx.globalCompositeOperation = "source-over";
+}
+</script>
+</body>
+</html>
